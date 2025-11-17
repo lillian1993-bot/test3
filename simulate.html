@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>政策模擬執行</title>
+  <style>
+    /* 整個頁面黑底，文字綠色 */
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #00FF00;
+      font-family: monospace;
+    }
+
+    /* 終端機區塊 */
+    #terminal {
+      white-space: pre-wrap;
+      padding: 20px;
+      max-height: 100vh;
+      overflow-y: auto;
+      background: black;
+      color: #00FF00;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal">正在載入政策模擬系統...\n</div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+    const urlParams = new URLSearchParams(window.location.search);
+    const policy = urlParams.get("policy");
+
+    // ASCII 願景圖
+    const asciiArt = {
+      sustainability: `
+      🌳🌳🌳🌳🌳
+         O
+        /|\\
+        / \\
+
+      永續環境願景：城市更綠、更清新！
+      `,
+      digital: `
+      💻📱🖥️
+         O
+        /|\\
+        / \\
+
+      數位安全願景：健康使用3C，安全又快樂！
+      `,
+      participation: `
+         📣
+         O
+        /|\\
+        / \\
+
+      兒少參與願景：孩子的聲音被聽見，政策更貼心！
+      `
+    };
+
+    function sleep(ms){ return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    // 打字機效果
+    async function typeText(text, speed=20){
+      for(let char of text){
+        terminal.textContent += char;
+        terminal.scrollTop = terminal.scrollHeight;
+        await sleep(speed);
+      }
+    }
+
+    // Loading Bar 模擬
+    async function showLoading() {
+      const loadings = [
+        {bar:"███▒▒▒▒▒▒▒▒", percent:"35% 更新中..."},
+        {bar:"█████▒▒▒▒▒", percent:"50% 更新中..."},
+        {bar:"███████▒▒▒", percent:"75% 更新中..."},
+        {bar:"███████████", percent:"100% 更新完成！"}
+      ];
+      for(let l of loadings){
+        await typeText(`[LOADING] ${l.bar}  ${l.percent}\n`, 50);
+        await sleep(500);
+      }
+    }
+
+    // 執行整個模擬流程
+    async function runSimulation() {
+      terminal.textContent = "";
+      await typeText(`你的選擇是：${policy}\n\n`, 30);
+      await typeText("正在模擬政策執行過程...\n\n", 30);
+      await showLoading();
+      await sleep(500);
+      await typeText("\n政策已成功執行！\n\n", 30);
+      await typeText(asciiArt[policy] || "無效選擇\n", 20);
+    }
+
+    runSimulation();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>兒少政策互動表單</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      background: black;          /* 黑底 */
+      color: #00FF00;             /* 綠色文字 */
+      font-family: 'Courier New', monospace;  /* 終端機字型 */
+    }
+
+    label, select, button {
+      display: block;
+      margin: 15px 0;
+      background: black;          /* 黑底表單欄位 */
+      color: #00FF00;             /* 綠色文字 */
+      border: 1px solid #00FF00; /* 綠色邊框 */
+      padding: 5px 10px;
+      font-family: monospace;
+    }
+
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>選擇你想優先執行的政策建議</h1>
+
+  <form id="policyForm">
+    <label for="policy">請選擇政策建議：</label>
+    <select id="policy" required>
+      <option value="" disabled selected>-- 請選擇 --</option>
+      <option value="sustainability">永續環境：全民氣候行動日 / 菸蒂不落地 / 綠色通勤…</option>
+      <option value="digital">數位安全與健康使用：智慧3C設計 / 校園無3C日…</option>
+      <option value="participation">兒少參與及表意：全校學生會議制度化</option>
+    </select>
+    <button type="submit">提交選擇</button>
+  </form>
+
+  <script>
+    document.getElementById("policyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const policy = document.getElementById("policy").value;
+      window.location.href = `simulate.html?policy=${policy}`;
+    });
+  </script>
+</body>
+</html>
